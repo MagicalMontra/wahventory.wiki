@@ -13,9 +13,9 @@ Subcommands ignore case and surrounding spaces. Unrecognized arguments toggle th
 
 ## Refresh
 
-`/wahventory refresh` reports `RUNNING`, then `DONE` after the inventory scan, safety assessment, and categorization finish. It completes before the command returns.
+`/wahventory refresh` reports `RUNNING`, then `DONE` after the inventory scan, safety assessment, and categorization finish. The inventory scan completes before the command returns.
 
-Market-price requests may continue in the background. `DONE` confirms the inventory refresh; it does not mean every market-price request has finished. Prices are not required to discard items on your configured list.
+From **20.0.0.8**, if either market-price filter is enabled, `DONE` also waits for the current price requests to finish. Discarding with price filters excludes unavailable prices. Without a price filter, market-price requests may continue in the background after `DONE`.
 
 Refresh reports `FAILED` if the character or inventory is unavailable, or a discard operation is still active. Wait until the character is ready and the discard finishes, then retry.
 
@@ -63,3 +63,7 @@ The blacklist takes precedence: blacklisted items cannot be selected or added fo
 Adding an item does not start a discard command. Existing passive auto-discard settings continue to work with the configured list. Existing safety filters still apply.
 
 Choices are disabled while a discard is active or list sync locks editing. Use **Lists** in the plugin window to remove existing entries.
+
+## Market prices and filters (20.0.0.8)
+
+The sidebar's **Market price >** and **Market price <** controls hide matching items in gil per item. They remain disabled until the current price refresh finishes. **Settings > Market Prices > Price method** selects current listings or sale averages. See the [market price guide](Market-prices) for sources, freshness and unavailable-price handling.
