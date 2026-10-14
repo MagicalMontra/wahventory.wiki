@@ -64,6 +64,6 @@ Adding an item does not start a discard command. Existing passive auto-discard s
 
 Choices are disabled while a discard is active or list sync locks editing. Use **Lists** in the plugin window to remove existing entries.
 
-## Market prices and filters (20.0.0.8)
+## Market prices and filters (20.0.0.9)
 
-The sidebar's **Market price >** and **Market price <** controls hide matching items in gil per item. They remain disabled until the current price refresh finishes. **Settings > Market Prices > Price method** selects current listings or sale averages. See the [market price guide](Market-prices) for sources, freshness and unavailable-price handling.
+The sidebar's **Market price >** and **Market price <** controls show matching items in gil per item. For example, **< 500** shows unit prices below 500 gil and **> 1000** shows unit prices above 1,000 gil. Both enabled conditions use either match. Controls remain disabled until the current price refresh finishes. **Settings > Market Prices > Price method** selects current listings or sale averages. See the [market price guide](Market-prices) for sources, freshness and unavailable-price handling.

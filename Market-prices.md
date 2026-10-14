@@ -1,17 +1,19 @@
 # Market prices and filters
 
-Available in Wahventory Refresh Fork **20.0.0.8 and later**.
+The current show-matching behavior is available in Wahventory Refresh Fork **20.0.0.9 and later**.
 
 ## Sidebar filters
 
 | Control | Behavior |
 | --- | --- |
-| **Market price > [threshold]** | Hide items priced strictly above the threshold. |
-| **Market price < [threshold]** | Hide items priced strictly below the threshold. |
+| **Market price > [threshold]** | Show items priced strictly above the threshold. |
+| **Market price < [threshold]** | Show items priced strictly below the threshold. |
 
-Both use **gil per item**, matching the **Price** column. Stack totals are not compared. Equal prices remain visible. With both enabled, either matching condition hides the item.
+Both use **gil per item**, matching the **Price** column. Stack totals are not compared. **Market price < 500** shows unit prices below 500 gil even if the stack total exceeds 500 gil. **Market price > 1000** shows unit prices above 1,000 gil.
 
-Checkboxes and threshold inputs stay disabled until all requests for the current inventory, selected world and price method settle. The sidebar shows progress. Saved price filters pause during refresh, and discard cannot bypass that wait. With a price filter active, unknown prices remain visible as **No data** but are excluded from discard queues.
+Equal prices do not match that condition. With both enabled, **either match** includes the item; for the examples above, prices below 500 or above 1,000 appear. Unknown prices cannot prove a match and are excluded while a price filter is active. Other safety filters still apply.
+
+Checkboxes and threshold inputs stay disabled until all requests for the current inventory, selected world and price method settle. The sidebar shows progress. Saved price filters pause during refresh, and discard cannot bypass that wait. With no active price filter, unknown prices appear as **No data**.
 
 Defaults are off, with thresholds of 1,000 gil above and 100 gil below. **Reset** turns the price filters off. **All on** enables them only when prices are ready.
 
@@ -41,6 +43,6 @@ Hover over a price to see:
 
 A recent fetch does not mean a recent market upload. If the upload timestamp is missing, the tooltip says so. Unknown or failed responses never become a zero-gil price. Failures retry sooner than valid cached prices; the toolbar refresh forces a new request.
 
-Normal and HQ rows and caches are separate. Prices never silently fall back to another quality or data center. Manual world selection persists until the character actually changes worlds. Price filters cannot cause a selected normal stack to discard a hidden HQ stack.
+Normal and HQ rows and caches are separate. Prices never silently fall back to another quality or data center. Manual world selection persists until the character actually changes worlds. A selected stack cannot pull a price-excluded normal or HQ stack of the same item into a discard queue.
 
 [Commands](Commands) · [Installation and releases](https://github.com/MagicalMontra/wahventory)
