@@ -1,3 +1,6 @@
-Welcome to the wahventory wiki!
+# Wahventory Refresh Fork
 
-asdasssdasdasdas
+This wiki documents the fork's available commands and completion results.
+
+- [Commands](Commands)
+- [Installation and releases](https://github.com/MagicalMontra/wahventory)

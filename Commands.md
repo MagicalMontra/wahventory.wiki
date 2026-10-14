@@ -1,0 +1,50 @@
+# Commands
+
+These commands are available in Wahventory Refresh Fork **20.0.0.6 and later**.
+
+| Command | What it does |
+| --- | --- |
+| `/wahventory` | Toggle the main window. |
+| `/wahventory refresh` | Rescan inventory and update categories, safety assessments, and cached price information. Works with the window closed. |
+| `/wahventory auto` | Discard eligible items on your configured auto-discard list, using the existing item protections. |
+| `/wahventory status` | Print the latest refresh and discard operation numbers, results, and confirmed progress. |
+
+Subcommands ignore case and surrounding spaces. Unrecognized arguments toggle the main window.
+
+## Refresh
+
+`/wahventory refresh` reports `RUNNING`, then `DONE` after the inventory scan, safety assessment, and categorization finish. It completes before the command returns.
+
+Market-price requests may continue in the background. `DONE` confirms the inventory refresh; it does not mean every market-price request has finished. Prices are not required to discard items on your configured list.
+
+Refresh reports `FAILED` if the character or inventory is unavailable, or a discard operation is still active. Wait until the character is ready and the discard finishes, then retry.
+
+## Auto-discard
+
+Add items through the **Lists** window before using `/wahventory auto`. The configured list is treated as approval to discard those items; blacklist and existing safety protections still apply.
+
+Auto-discard refreshes inventory before selecting eligible items. A separate `/wahventory refresh` is useful when you want to update the inventory view without starting a discard.
+
+The command starts a queue and returns while discarding continues. Progress increases only after the confirmation dialog closes and the original inventory slot no longer contains the queued item. `DONE` is reported after every queued stack has been confirmed.
+
+- **No eligible items:** finishes immediately with `DONE` and `0/0`.
+- **Empty configured list:** reports `FAILED`; add items in Lists first.
+- **Another discard is active:** refuses the new request and keeps the existing queue.
+- **Discard error, missing inventory, or confirmation timeout:** reports `FAILED` rather than treating the queue as complete.
+- **Cancelled queue or plugin unload:** reports `CANCELLED` for active work.
+
+## Status
+
+`/wahventory status` prints one line for refresh and one for discard. Each line includes the operation number, state, progress, and any result message.
+
+| State | Meaning |
+| --- | --- |
+| `IDLE` | No operation has started since the plugin loaded. |
+| `RUNNING` | Work is active or a discard queue has been prepared. |
+| `DONE` | The operation finished successfully, including an empty eligible discard queue. |
+| `FAILED` | The operation could not start or finish; the message explains why. |
+| `CANCELLED` | Active work was cancelled. |
+
+Discard progress counts **inventory stacks**, not individual items within a stack. Refresh does not track stack progress, so its `0/0` count does not mean your inventory is empty.
+
+Operation numbers increase separately for refresh and discard, and reset when the plugin reloads. A completed operation keeps its terminal result until the next operation starts.
