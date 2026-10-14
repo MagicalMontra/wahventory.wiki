@@ -48,3 +48,18 @@ The command starts a queue and returns while discarding continues. Progress incr
 Discard progress counts **inventory stacks**, not individual items within a stack. Refresh does not track stack progress, so its `0/0` count does not mean your inventory is empty.
 
 Operation numbers increase separately for refresh and discard, and reset when the plugin reloads. A completed operation keeps its terminal result until the next operation starts.
+
+## Inventory right-click menu (20.0.0.7)
+
+Right-click an item in your inventory or Armoury Chest. Open **Wahventory**, marked with a boxed **W** at the bottom of the context menu.
+
+| Menu action | What it does |
+| --- | --- |
+| **Add to wahventory discard list** | Add this item type to the auto-discard list. Unavailable if it is already listed or blacklisted. |
+| **Add to wahventory blacklist** | Protect this item type, remove it from the discard list, and clear its current selection. |
+
+The blacklist takes precedence: blacklisted items cannot be selected or added for discard. These rules also apply in the plugin window, to synced lists, and to restored backups. Existing saved conflicts are resolved in favor of the blacklist. List entries cover normal and HQ copies of the item type.
+
+Adding an item does not start a discard command. Existing passive auto-discard settings continue to work with the configured list. Existing safety filters still apply.
+
+Choices are disabled while a discard is active or list sync locks editing. Use **Lists** in the plugin window to remove existing entries.
